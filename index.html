@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Instituto Hub Digital — Páginas Premium que Vendem</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0b;
+      --surface: #111113;
+      --surface-2: #18181b;
+      --gold: #c9a227;
+      --gold-light: #e8d48b;
+      --gold-glow: rgba(201, 162, 39, 0.15);
+      --text: #fafafa;
+      --text-muted: #a1a1aa;
+      --text-dim: #71717a;
+      --success: #22c55e;
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Background */
+    .ambient {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .ambient::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(ellipse at 30% 20%, rgba(201, 162, 39, 0.08) 0%, transparent 50%),
+                  radial-gradient(ellipse at 70% 80%, rgba(201, 162, 39, 0.05) 0%, transparent 40%);
+      animation: ambientMove 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes ambientMove {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      100% { transform: translate(-5%, -5%) rotate(3deg); }
+    }
+
+    /* Navigation */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 16px 24px;
+      background: rgba(10, 10, 11, 0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--bg);
+    }
+
+    .nav-logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+
+    .nav-link:hover { color: var(--text); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--bg);
+      box-shadow: 0 4px 24px rgba(201, 162, 39, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(201, 162, 39, 0.4);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.2);
+    }
+
+    .btn-whatsapp {
+      background: rgba(37, 211, 102, 0.15);
+      color: #4ade80;
+      border: 1px solid rgba(37, 211, 102, 0.2);
+    }
+
+    .btn-whatsapp:hover {
+      background: rgba(37, 211, 102, 0.25);
+    }
+
+    .btn-instagram {
+      background: rgba(225, 48, 108, 0.15);
+      color: #f472b6;
+      border: 1px solid rgba(225, 48, 108, 0.2);
+    }
+
+    .btn-instagram:hover {
+      background: rgba(225, 48, 108, 0.25);
+    }
+
+    .btn-sm {
+      padding: 10px 20px;
+      font-size: 14px;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 24px 80px;
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: var(--gold-glow);
+      border: 1px solid rgba(201, 162, 39, 0.2);
+      border-radius: 100px;
+      font-size: 13px;
+      color: var(--gold-light);
+      margin-bottom: 24px;
+    }
+
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.2); }
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(40px, 7vw, 72px);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      max-width: 900px;
+    }
+
+    .hero-title-highlight {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: 20px;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 48px;
+    }
+
+    .hero-stat {
+      text-align: left;
+    }
+
+    .hero-stat-value {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .hero-stat-value span {
+      color: var(--gold);
+    }
+
+    .hero-stat-label {
+      font-size: 14px;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    /* Section Base */
+    .section {
+      position: relative;
+      z-index: 1;
+      padding: 100px 24px;
+    }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      font-size: 18px;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Problem Section */
+    .problems {
+      background: linear-gradient(180deg, transparent, var(--surface), transparent);
+    }
+
+    .problems-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .problem-card {
+      background: var(--surface-2);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: var(--radius);
+      padding: 32px;
+      transition: all 0.3s;
+    }
+
+    .problem-card:hover {
+      border-color: rgba(201, 162, 39, 0.2);
+      transform: translateY(-4px);
+    }
+
+    .problem-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(239, 68, 68, 0.1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .problem-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .problem-text {
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    /* Solution Section */
+    .solution-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .solution-card {
+      background: linear-gradient(180deg, var(--surface-2), var(--surface));
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: var(--radius);
+      padding: 36px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .solution-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .solution-card:hover::before {
+      opacity: 1;
+    }
+
+    .solution-number {
+      font-size: 48px;
+      font-weight: 800;
+      color: rgba(201, 162, 39, 0.15);
+      margin-bottom: 16px;
+    }
+
+    .solution-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .solution-text {
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    /* Pricing Section */
+    .pricing {
+      background: linear-gradient(180deg, transparent, rgba(201, 162, 39, 0.03), transparent);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .pricing-card {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: var(--radius);
+      padding: 32px;
+      position: relative;
+      transition: all 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 48px rgba(0,0,0,0.4);
+    }
+
+    .pricing-card.featured {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, rgba(201, 162, 39, 0.08), var(--surface));
+    }
+
+    .pricing-card.premium {
+      border-color: rgba(168, 85, 247, 0.4);
+      background: linear-gradient(180deg, rgba(168, 85, 247, 0.08), var(--surface));
+    }
+
+    .pricing-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--bg);
+      padding: 6px 20px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .pricing-badge.purple {
+      background: linear-gradient(135deg, #a855f7, #c084fc);
+    }
+
+    .pricing-tier {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+    }
+
+    .pricing-name {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .pricing-desc {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+      min-height: 40px;
+    }
+
+    .pricing-price {
+      margin-bottom: 24px;
+    }
+
+    .pricing-price-range {
+      font-size: 14px;
+      color: var(--text-dim);
+      margin-bottom: 4px;
+    }
+
+    .pricing-price-current {
+      font-size: 36px;
+      font-weight: 700;
+    }
+
+    .pricing-price-current span {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .pricing-divider {
+      height: 1px;
+      background: rgba(255,255,255,0.08);
+      margin: 20px 0;
+    }
+
+    .pricing-features {
+      list-style: none;
+      margin-bottom: 24px;
+      flex-grow: 1;
+    }
+
+    .pricing-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .pricing-features li::before {
+      content: '✓';
+      color: var(--success);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .pricing-ideal {
+      background: rgba(255,255,255,0.03);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+
+    .pricing-ideal strong {
+      color: var(--gold-light);
+    }
+
+    .pricing-cta {
+      width: 100%;
+    }
+
+    .pricing-time {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    /* Premium Plans Section */
+    .premium-section {
+      margin-top: 80px;
+      padding-top: 80px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .premium-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .premium-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: rgba(168, 85, 247, 0.15);
+      border: 1px solid rgba(168, 85, 247, 0.2);
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #c084fc;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+
+    .premium-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .premium-subtitle {
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+
+    .premium-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 32px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .premium-card {
+      background: linear-gradient(180deg, rgba(168, 85, 247, 0.06), var(--surface));
+      border: 1px solid rgba(168, 85, 247, 0.2);
+      border-radius: var(--radius);
+      padding: 40px;
+      position: relative;
+    }
+
+    .premium-card-badge {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(168, 85, 247, 0.2);
+      color: #c084fc;
+      padding: 4px 12px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .premium-card-name {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .premium-card-desc {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .premium-card-price {
+      font-size: 42px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .premium-card-price span {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .premium-card-installment {
+      font-size: 14px;
+      color: var(--text-dim);
+      margin-bottom: 24px;
+    }
+
+    .premium-features {
+      list-style: none;
+      margin-bottom: 32px;
+    }
+
+    .premium-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      font-size: 14px;
+      color: var(--text-muted);
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+
+    .premium-features li:last-child {
+      border-bottom: none;
+    }
+
+    .premium-features li::before {
+      content: '✓';
+      color: #a855f7;
+      font-weight: 700;
+    }
+
+    /* Process Section */
+    .process-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .process-step {
+      display: flex;
+      gap: 32px;
+      position: relative;
+    }
+
+    .process-step::before {
+      content: '';
+      position: absolute;
+      left: 23px;
+      top: 56px;
+      bottom: -24px;
+      width: 2px;
+      background: rgba(201, 162, 39, 0.2);
+    }
+
+    .process-step:last-child::before {
+      display: none;
+    }
+
+    .process-number {
+      width: 48px;
+      height: 48px;
+      background: var(--gold-glow);
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .process-content {
+      padding-bottom: 48px;
+    }
+
+    .process-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .process-text {
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .process-time {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 6px 12px;
+      background: rgba(201, 162, 39, 0.1);
+      border-radius: 100px;
+      font-size: 13px;
+      color: var(--gold-light);
+    }
+
+    /* Testimonials */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .testimonial-card {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: var(--radius);
+      padding: 32px;
+    }
+
+    .testimonial-stars {
+      color: var(--gold);
+      font-size: 18px;
+      margin-bottom: 16px;
+    }
+
+    .testimonial-text {
+      font-size: 16px;
+      line-height: 1.7;
+      margin-bottom: 24px;
+      color: var(--text);
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .testimonial-avatar {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--gold-glow), var(--surface-2));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    .testimonial-name {
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .testimonial-role {
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+
+    /* CTA Section */
+    .cta-section {
+      background: linear-gradient(180deg, var(--surface), var(--bg));
+    }
+
+    .cta-box {
+      background: linear-gradient(180deg, var(--surface-2), var(--surface));
+      border: 1px solid rgba(201, 162, 39, 0.2);
+      border-radius: 24px;
+      padding: 64px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .cta-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .cta-subtitle {
+      font-size: 18px;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .cta-note {
+      font-size: 14px;
+      color: var(--text-dim);
+    }
+
+    /* Form Section */
+    .form-section {
+      background: var(--surface);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .form-info h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      margin-bottom: 24px;
+    }
+
+    .form-info p {
+      color: var(--text-muted);
+      font-size: 16px;
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    .form-benefits {
+      list-style: none;
+    }
+
+    .form-benefits li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    .form-benefits li::before {
+      content: '✓';
+      width: 24px;
+      height: 24px;
+      background: rgba(34, 197, 94, 0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--success);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .form-social {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .form-card {
+      background: var(--surface-2);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: var(--radius);
+      padding: 40px;
+    }
+
+    .form-card h3 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .form-card > p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 32px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-size: 15px;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.1);
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: var(--text-dim);
+    }
+
+    .form-select {
+      cursor: pointer;
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .form-message {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      display: none;
+    }
+
+    .form-message.success {
+      display: block;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.2);
+      color: #4ade80;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--bg);
+      padding: 48px 24px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-text {
+      font-size: 14px;
+      color: var(--text-dim);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 16px;
+    }
+
+    .footer-social a {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .footer-social a.whatsapp {
+      background: rgba(37, 211, 102, 0.15);
+      color: #4ade80;
+    }
+
+    .footer-social a.instagram {
+      background: rgba(225, 48, 108, 0.15);
+      color: #f472b6;
+    }
+
+    .footer-social a:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .hero-stats {
+        gap: 32px;
+      }
+
+      .cta-box {
+        padding: 40px 24px;
+      }
+
+      .premium-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav-link { display: none; }
+      
+      .hero { padding: 100px 20px 60px; }
+      
+      .section { padding: 60px 20px; }
+      
+      .pricing-grid { grid-template-columns: 1fr; }
+      
+      .form-actions { flex-direction: column; }
+      
+      .footer-inner { flex-direction: column; text-align: center; }
+
+      .pricing-card { padding: 24px; }
+
+      .footer-links { flex-wrap: wrap; justify-content: center; }
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-in {
+      animation: fadeInUp 0.6s ease-out forwards;
+    }
+
+    /* SVG Icons */
+    .icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="ambient"></div>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-icon">IHD</div>
+        <span class="nav-logo-text">Instituto Hub Digital</span>
+      </a>
+      <div class="nav-cta">
+        <a href="#pricing" class="nav-link">Planos</a>
+        <a href="#process" class="nav-link">Como Funciona</a>
+        <a href="https://instagram.com/institutohubdigital" target="_blank" class="nav-link" style="display: flex; align-items: center; gap: 6px;">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          @institutohubdigital
+        </a>
+        <a href="https://api.whatsapp.com/send?phone=5571992784660&text=Oi!%20Vim%20do%20site%20e%20quero%20saber%20mais%20sobre%20as%20páginas." class="btn btn-primary btn-sm">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Começar Agora
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Páginas a partir de R$ 150
+      </div>
+      
+      <h1 class="hero-title">
+        Páginas que <span class="hero-title-highlight">Convertem Visitantes</span> em Clientes
+      </h1>
+      
+      <p class="hero-subtitle">
+        Design profissional, copy persuasiva e entrega rápida. Do simples ao sofisticado — escolha o plano ideal para seu momento.
+      </p>
+      
+      <div class="hero-actions">
+        <a href="#pricing" class="btn btn-primary">Ver Todos os Planos</a>
+        <a href="https://instagram.com/institutohubdigital" target="_blank" class="btn btn-instagram">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          Ver Portfólio
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-value">24<span>h</span></div>
+          <div class="hero-stat-label">Entrega mínima</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value">97<span>%</span></div>
+          <div class="hero-stat-label">Satisfação</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value">+150</div>
+          <div class="hero-stat-label">Páginas entregues</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problems -->
+  <section class="section problems">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-label">O Problema</div>
+        <h2 class="section-title">Por que você ainda não está vendendo?</h2>
+        <p class="section-subtitle">A maioria dos profissionais enfrenta os mesmos obstáculos</p>
+      </div>
+
+      <div class="problems-grid">
+        <div class="problem-card">
+          <div class="problem-icon">😓</div>
+          <h3 class="problem-title">Sem tempo para criar</h3>
+          <p class="problem-text">Você é expert no seu trabalho, mas criar páginas consome horas que você não tem.</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">💸</div>
+          <h3 class="problem-title">Orçamentos absurdos</h3>
+          <p class="problem-text">Agências cobram fortunas por páginas simples. Você precisa de qualidade com preço justo.</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">😕</div>
+          <h3 class="problem-title">Design amador</h3>
+          <p class="problem-text">Páginas feitas às pressas afastam clientes. A estética comunica seu posicionamento.</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">📉</div>
+          <h3 class="problem-title">Baixa conversão</h3>
+          <p class="problem-text">Visitantes chegam mas não viram clientes. Falta estrutura de vendas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solution -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-label">A Solução</div>
+        <h2 class="section-title">O que entregamos para você</h2>
+        <p class="section-subtitle">Qualidade profissional em qualquer faixa de investimento</p>
+      </div>
+
+      <div class="solution-grid">
+        <div class="solution-card">
+          <div class="solution-number">01</div>
+          <h3 class="solution-title">Design Profissional</h3>
+          <p class="solution-text">Visual limpo e moderno que passa credibilidade. Cada página é única para o seu negócio.</p>
+        </div>
+        <div class="solution-card">
+          <div class="solution-number">02</div>
+          <h3 class="solution-title">Copy que Vende</h3>
+          <p class="solution-text">Textos persuasivos com estrutura de vendas comprovada. Nada de enrolação.</p>
+        </div>
+        <div class="solution-card">
+          <div class="solution-number">03</div>
+          <h3 class="solution-title">Entrega Rápida</h3>
+          <p class="solution-text">Páginas simples em 24h, elaboradas em 48h. Sem enrolação, sem atrasos.</p>
+        </div>
+        <div class="solution-card">
+          <div class="solution-number">04</div>
+          <h3 class="solution-title">Preço Justo</h3>
+          <p class="solution-text">Planos para todos os bolsos. Do básico ao premium, você escolhe.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section pricing" id="pricing">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-label">Investimento</div>
+        <h2 class="section-title">Escolha seu plano</h2>
+        <p class="section-subtitle">Do essencial ao completo — encontre o ideal para você</p>
+      </div>
+
+      <!-- Tier 1: Simples -->
+      <div class="pricing-grid" style="margin-bottom: 32px;">
+        <div class="pricing-card">
+          <div class="pricing-tier">Básico</div>
+          <h3 class="pricing-name">Link na Bio</h3>
+          <p class="pricing-desc">Página simples com seus links e contatos</p>
+          <div class="pricing-price">
+            <div class="pricing-price-current">R$ 150 <span>único</span></div>
+          </div>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li>Página responsiva (mobile + desktop)</li>
+            <li>Até 8 links/botões</li>
+            <li>Foto + bio + redes sociais</li>
+            <li>Botão WhatsApp</li>
+            <li>Entrega em 24h</li>
+          </ul>
+          <div class="pricing-ideal">
+            <strong>Ideal para:</strong> quem precisa de presença básica rápida
+          </div>
+          <a href="https://api.whatsapp.com/send?phone=5571992784660&text=Oi!%20Quero%20o%20plano%20Link%20na%20Bio%20(R%24150)" class="btn btn-secondary pricing-cta">Quero Este</a>
+          <div class="pricing-time">⚡ Entrega em 24h</div>
+        </div>
+
+        <div class="pricing-card">
+          <div class="pricing-tier">Básico +</div>
+          <h3 class="pricing-name">Landing Simples</h3>
+          <p class="pricing-desc">Página de captura ou apresentação objetiva</p>
+          <div class="pricing-price">
+            <div class="pricing-price-current">R$ 250 <span>único</span></div>
+          </div>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li>Uma página completa</li>
+            <li>Headline + copy básica</li>
+            <li>Formulário de captura</li>
+            <li>Integração WhatsApp</li>
+            <li>Design clean e profissional</li>
+            <li>1 revisão incluída</li>
+          </ul>
+          <div class="pricing-ideal">
+            <strong>Ideal para:</strong> captar leads ou apresentar serviço único
+          </div>
+          <a href="https://api.whatsapp.com/send?phone=5571992784660&text=Oi!%20Quero%20o%20plano%20Landing%20Simples%20(R%24250)" class="btn btn-secondary pricing-cta">Quero Este</a>
+          <div class="pricing-time">⚡ Entrega em 24-48h</div>
+        </div>
+
+        <div class="pricing-card featured">
+          <span class="pricing-badge">Mais Vendido</span>
+          <div class="pricing-tier">Intermediário</div>
+          <h3 class="pricing-name">Página de Vendas</h3>
+          <p class="pricing-desc">Estrutura completa para converter visitantes</p>
+          <div class="pricing-price">
+            <div class="pricing-price-range">R$ 400 - R$ 600</div>
+            <div class="pricing-price-current">R$ 497 <span>média</span></div>
+          </div>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li>Página longa com seções estratégicas</li>
+            <li>Copy persuasiva profissional</li>
+            <li>Seção de benefícios + FAQ</li>
+            <li>Depoimentos / prova social</li>
+            <li>CTA's otimizados</li>
+            <li>Integração pagamento (Hotmart, etc)</li>
+            <li>2 revisões incluídas</li>
+          </ul>
+          <div class="pricing-ideal">
+            <strong>Ideal para:</strong> vender cursos, mentorias, serviços
+          </div>
+          <a href="https://api.whatsapp.com/send?phone=5571992784660&text=Oi!%20Quero%20o%20plano%20Página%20de%20Vendas%20(R%24497)" class="btn btn-primary pricing-cta">Quero Este</a>
+          <div class="pricing-time">⚡ Entrega em 48-72h</div>
+        </div>
+
+        <div class="pricing-card">
+          <div class="pricing-tier">Avançado</div>
+          <h3 class="pricing-name">Site Completo</h3>
+          <p class="pricing-desc">Presença digital profissional multi-páginas</p>
+          <div class="pricing-price">
+            <div class="pricing-price-range">R$ 800 - R$ 1.500</div>
+            <div class="pricing-price-current">R$ 997 <span>média</span></div>
+          </div>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li>Até 5 páginas (Home, Sobre, Serviços...)</li>
+            <li>Design premium personalizado</li>
+            <li>Copy completa em todas as páginas</li>
+            <li>Formulários + integrações</li>
+            <li>Otimização SEO básica</li>
+            <li>Blog estruturado (opcional)</li>
+            <li>3 revisões incluídas</li>
+          </ul>
+          <div class="pricing-ideal">
+            <strong>Ideal para:</strong> profissionais e pequenas empresas
+          </div>
+          <a href="https://api.whatsapp.com/send?phone=5571992784660&text=Oi!%20Quero%20o%20plano%20Site%20Completo%20(R%24997)" class="btn btn-secondary pricing-cta">Quero Este</a>
+          <div class="pricing-time">⚡ Entrega em 5-7 dias</div>
+        </div>
+      </div>
+
+      <!-- Premium Plans -->
+      <div class="premium-section">
+        <div class="premium-header">
+          <div class="premium-label">✨ Soluções Premium</div>
+          <h3 class="premium-title">Para quem quer ir além</h3>
+          <p class="premium-subtitle">Pacotes completos com estratégia, automação e acompanhamento</p>
+        </div>
+
+        <div class="premium-grid">
+          <div class="premium-card">
+            <span class="premium-card-badge">Alta Conversão</span>
+            <h4 class="premium-card-name">Funil Completo</h4>
+            <p class="premium-card-desc">
+              Página de vendas + página de captura + sequência de e-mails + automação WhatsApp. Tudo integrado para vender no automático.
+            </p>
+            <div class="premium-card-price">R$ 2.497 <span>único</span></div>
+            <div class="premium-card-installment">ou 12x de R$ 249</div>
+            <ul class="premium-features">
+              <li>Página de vendas completa</li>
+              <li>Página de captura (squeeze)</li>
+              <li>Página de obrigado otimizada</li>
+              <li>Sequência de 5 e-mails</li>
+              <li>Automação WhatsApp (follow-up)</li>
+              <li>Integração com plataforma de pagamento</li>
+              <li>Kit social (3 artes + 2 roteiros)</li>
+              <li>Consultoria estratégica (1h)</li>
+              <li>30 dias de suporte</li>
+            </ul>
+            <a href="https://api.whatsapp.com/send?phone=5571992784660&text=Oi!%20Tenho%20interesse%20no%20pacote%20Funil%20Completo%20(R%242.497)" class="btn btn-primary" style="width:100%">Quero Saber Mais</a>
+          </div>
+
+          <div class="premium-card">
+            <span class="premium-card-badge">Exclusivo</span>
+            <h4 class="premium-card-name">Presença Digital VIP</h4>
+            <p class="premium-card-desc">
+              Solução completa: site institucional + landing pages + identidade visual + gestão inicial de conteúdo. Sua marca pronta para escalar.
+            </p>
+            <div class="premium-card-price">R$ 4.997 <span>único</span></div>
+            <div class="premium-card-installment">ou 12x de R$ 497</div>
+            <ul class="premium-features">
+              <li>Site completo (até 8 páginas)</li>
+              <li>2 landing pages de conversão</li>
+              <li>Identidade visual básica (logo + paleta)</li>
+              <li>Kit completo redes sociais (10 artes)</li>
+              <li>Funil de e-mail (10 mensagens)</li>
+              <li>Automação completa de WhatsApp</li>
+              <li>SEO técnico + blog configurado</li>
+              <li>Consultoria estratégica (3h)</li>
+              <li>60 dias de suporte prioritário</li>
+              <li>Revisões ilimitadas</li>
+            </ul>
+            <a href="https://api.whatsapp.com/send?phone=5571992784660&text=Oi!%20Tenho%20interesse%20no%20pacote%20Presença%20Digital%20VIP%20(R%244.997)" class="btn btn-primary" style="width:100%">Quero Saber Mais</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="section" id="process">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-label">Processo</div>
+        <h2 class="section-title">Como funciona</h2>
+        <p class="section-subtitle">Simples, rápido e sem complicação</p>
+      </div>
+
+      <div class="process-timeline">
+        <div class="process-step">
+          <div class="process-number">1</div>
+          <div class="process-content">
+            <h3 class="process-title">Escolha seu plano</h3>
+            <p class="process-text">Selecione o pacote ideal para sua necessidade e orçamento. Em dúvida? Me chama no WhatsApp que ajudo.</p>
+            <span class="process-time">⏱ 5 minutos</span>
+          </div>
+        </div>
+
+        <div class="process-step">
+          <div class="process-number">2</div>
+          <div class="process-content">
+            <h3 class="process-title">Briefing rápido</h3>
+            <p class="process-text">Responda algumas perguntas sobre seu negócio. Tenho um formulário pronto que facilita tudo.</p>
+            <span class="process-time">⏱ 10-15 minutos</span>
+          </div>
+        </div>
+
+        <div class="process-step">
+          <div class="process-number">3</div>
+          <div class="process-content">
+            <h3 class="process-title">Criação & entrega</h3>
+            <p class="process-text">Desenvolvo sua página e envio para aprovação. Você pode pedir ajustes conforme seu plano.</p>
+            <span class="process-time">⏱ 24h - 7 dias</span>
+          </div>
+        </div>
+
+        <div class="process-step">
+          <div class="process-number">4</div>
+          <div class="process-content">
+            <h3 class="process-title">Página no ar!</h3>
+            <p class="process-text">Publico no seu domínio ou entrego o código. Sua página está pronta para vender!</p>
+            <span class="process-time">✓ Pronto!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-label">Resultados</div>
+        <h2 class="section-title">O que nossos clientes dizem</h2>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Paguei R$ 250 e em 24h tinha minha landing page no ar. Já captei 47 leads na primeira semana!"</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">JC</div>
+            <div>
+              <div class="testimonial-name">Julia C.</div>
+              <div class="testimonial-role">Nutricionista — BH</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Investi no pacote de R$ 497 e fiz 3 vendas no primeiro dia. O investimento se pagou em horas."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">MC</div>
+            <div>
+              <div class="testimonial-name">Marina C.</div>
+              <div class="testimonial-role">Terapeuta — Salvador</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Profissionalismo absurdo. Entregou antes do prazo e a qualidade superou minhas expectativas."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">RP</div>
+            <div>
+              <div class="testimonial-name">Ricardo P.</div>
+              <div class="testimonial-role">Consultor — SP</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Form Section -->
+  <section class="section form-section" id="contact">
+    <div class="section-inner">
+      <div class="form-grid">
+        <div class="form-info">
+          <h2>Vamos criar sua página?</h2>
+          <p>Preencha o formulário ou fale diretamente no WhatsApp. Respondo em até 2 horas em horário comercial.</p>
+          
+          <ul class="form-benefits">
+            <li>Orçamento transparente — sem surpresas</li>
+            <li>Pagamento só após ver o protótipo</li>
+            <li>Pix, cartão ou parcelamento</li>
+            <li>Garantia de satisfação</li>
+          </ul>
+
+          <div class="form-social">
+            <a href="https://api.whatsapp.com/send?phone=5571992784660&text=Oi!%20Vim%20do%20site%20e%20quero%20um%20orçamento." class="btn btn-whatsapp">
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              (71) 99278-4660
+            </a>
+            <a href="https://instagram.com/institutohubdigital" target="_blank" class="btn btn-instagram">
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              @institutohubdigital
+            </a>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h3>Solicitar Orçamento</h3>
+          <p>Sem compromisso. Respondo em até 2h.</p>
+
+          <form id="leadForm">
+            <div class="form-group">
+              <label class="form-label" for="name">Como posso te chamar?</label>
+              <input class="form-input" id="name" name="name" type="text" placeholder="Ex: Ana, Dr. Pedro" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="phone">WhatsApp</label>
+              <input class="form-input" id="phone" name="phone" type="tel" placeholder="+55 71 99999-9999" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="service">Qual plano te interessa?</label>
+              <select class="form-select" id="service" name="service">
+                <option>Link na Bio — R$ 150</option>
+                <option>Landing Simples — R$ 250</option>
+                <option selected>Página de Vendas — R$ 400-600</option>
+                <option>Site Completo — R$ 800-1.500</option>
+                <option>Funil Completo — R$ 2.497</option>
+                <option>Presença Digital VIP — R$ 4.997</option>
+                <option>Não sei ainda — quero orientação</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="notes">Sobre seu projeto (opcional)</label>
+              <textarea class="form-textarea" id="notes" name="notes" placeholder="O que você vende? Tem prazo? Alguma referência?"></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Enviar</button>
+              <a href="https://api.whatsapp.com/send?phone=5571992784660&text=Oi!%20Vim%20do%20site%20e%20quero%20um%20orçamento." class="btn btn-whatsapp">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                WhatsApp
+              </a>
+            </div>
+
+            <div class="form-message" id="formMessage">
+              ✓ Recebido! Entro em contato em até 2 horas.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="section cta-section">
+    <div class="section-inner">
+      <div class="cta-box">
+        <h2 class="cta-title">Pronto para ter sua página?</h2>
+        
